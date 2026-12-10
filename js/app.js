@@ -41,8 +41,17 @@ var gd=$('#garden');if(gd){var dlg=$('#letter'),read=store.get('read',{});U.lett
  $('#close').onclick=function(){dlg.close?dlg.close():dlg.removeAttribute('open')};dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()})}
 /* journey */
 var jr=$('#days');if(jr){var st=store.get('tasks',{}),ids=[];
+ var dayTitles=[
+ "Let's make our first reel! 🌷",
+ "We did great yesterday. Let's do Day 2!",
+ "Look at us go! Ready for Day 3?",
+ "We're halfway there. Let's keep going!",
+ "One step closer. Let's do Day 5!",
+ "Look how far we've come. Almost there!",
+ "It's time to share our little creation!"
+ ];
  var petals=$$('#bloom ellipse');
- function upd(){var tot=0,done=0;U.dayNames.forEach(function(n,d){var c=0;U.tasks.forEach(function(t,i){if(st[d+'_'+i])c++});tot+=U.tasks.length;done+=c;var s=$('#dc'+d);s.textContent=c+'/'+U.tasks.length+(c===U.tasks.length?' ✿':'');if(petals[d]){petals[d].style.opacity=.15+.85*c/U.tasks.length;petals[d].style.transform='rotate('+(d*51.4)+'deg) scale('+(.6+.4*c/U.tasks.length)+')'}});$('#fill').style.width=Math.round(done/tot*100)+'%';$('#pct').textContent=Math.round(done/tot*100)+'% of the journey, at your own pace';$('#final').hidden=done<tot}
- U.dayNames.forEach(function(n,d){var det=document.createElement('details');det.className='day reveal in';var h='<summary><span>Day '+(d+1)+': '+n+'</span><span id="dc'+d+'"></span></summary>';U.tasks.forEach(function(t,i){var k=d+'_'+i;h+='<label class="task"><input type="checkbox" data-k="'+k+'"'+(st[k]?' checked':'')+'><span class="box" aria-hidden="true">✓</span><span>'+t+'<em>'+U.slots[i%U.slots.length]+'</em></span></label>'});det.innerHTML=h;jr.appendChild(det);$$('input',det).forEach(function(cb){cb.onchange=function(){st[cb.dataset.k]=cb.checked;store.set('tasks',st);upd();if(cb.checked){burst(cb.nextElementSibling,5);var all=U.tasks.every(function(t,i){return st[d+'_'+i]});if(all)burst(det.querySelector('summary'),22)}}})});
+ function upd(){var tot=0,done=0;U.dayNames.forEach(function(n,d){var c=0;U.tasks.forEach(function(t,i){if(st[d+'_'+i])c++});tot+=U.tasks.length;done+=c;var s=$('#dc'+d);s.textContent=c+'/'+U.tasks.length+(c===U.tasks.length?' ✿':'');if(petals[d]){petals[d].style.opacity=.15+.85*c/U.tasks.length;petals[d].style.transform='rotate('+(d*51.4)+'deg) scale('+(.6+.4*c/U.tasks.length)+')'}});$('#fill').style.width=Math.round(done/tot*100)+'%';$('#pct').textContent=Math.round(done/tot*100)+'% completed. No rush, we’re doing this together.';$('#final').hidden=done<tot}
+ U.dayNames.forEach(function(n,d){var det=document.createElement('details');det.className='day reveal in';var h='<summary><span>Day '+(d+1)+': '+dayTitles[d]+'</span><span id="dc'+d+'"></span></summary>';U.tasks.forEach(function(t,i){var k=d+'_'+i;h+='<label class="task"><input type="checkbox" data-k="'+k+'"'+(st[k]?' checked':'')+'><span class="box" aria-hidden="true">✓</span><span>'+t+'<em>'+U.slots[i%U.slots.length]+'</em></span></label>'});det.innerHTML=h;jr.appendChild(det);$$('input',det).forEach(function(cb){cb.onchange=function(){st[cb.dataset.k]=cb.checked;store.set('tasks',st);upd();if(cb.checked){burst(cb.nextElementSibling,5);var all=U.tasks.every(function(t,i){return st[d+'_'+i]});if(all)burst(det.querySelector('summary'),22)}}})});
  upd()}
 })();
